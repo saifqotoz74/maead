@@ -70,6 +70,8 @@
 
     pull: function () { return call('/clinic/state', { token: token() }); },
 
+    licence: function () { return call('/clinic/licence', { token: token() }); },
+
     push: function (doc, rev) {
       return call('/clinic/state', { token: token(), body: { rev: rev, doc: doc } });
     },

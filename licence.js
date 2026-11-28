@@ -78,9 +78,10 @@
       return apply(j.code, j).then(function (v) { return { ok: true, view: v, code: j.code }; });
     }).catch(function () { return { error: 'network' }; });
   }
+  function adopt(code, j) { return apply(String(code || '').trim().toUpperCase(), j); }
   function clear() { st = null; write(); emit(); }
   function onChange(f) { listeners.push(f); }
   function init() { st = read(); if (st && st.token && !st.lock) { return verify(st.token).then(function (p) { if (!p) { st.payload = null; } else { st.payload = p; } emit(); check(); }); } emit(); if (st && st.code) check(); return Promise.resolve(); }
 
-  window.MaeadLicence = { enabled: enabled, view: view, init: init, check: check, activate: activate, startTrial: startTrial, clear: clear, onChange: onChange };
+  window.MaeadLicence = { enabled: enabled, view: view, init: init, check: check, activate: activate, startTrial: startTrial, adopt: adopt, clear: clear, onChange: onChange };
 })();

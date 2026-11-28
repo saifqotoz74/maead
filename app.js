@@ -347,6 +347,30 @@
       saveRev(j.rev);
       if (j.doc && j.doc.text) { applyRemote(j.doc); setNote('آخر نسخة من السيرفر'); }
       else { setNote('الحساب جديد، الجدول اللي على الجهاز هيتحفظ عليه.'); pushNow(); }
+      syncLicence();
+    });
+  }
+  function syncLicence() {
+    if (!C || !C.session() || !window.MaeadLicence || !window.MaeadLicence.adopt) return;
+    C.licence().then(function (j) {
+      if (!j || !j.ok || !j.token) return;
+      window.MaeadLicence.adopt(j.code, j).then(function () { renderAll(); });
+    });
+  }
+  function renderTeam() {
+    var s = C && C.session();
+    var box = $('teamBox');
+    if (!box) return;
+    box.hidden = !s;
+    if (!s) return;
+    $('teamAdd').hidden = s.user.role !== 'owner';
+    C.users().then(function (j) {
+      if (!j.ok) { $('teamList').textContent = 'مش قادر أجيب المستخدمين.'; return; }
+      $('teamList').innerHTML = (j.users || []).map(function (u) {
+        var role = u.role === 'owner' ? 'مالك' : 'استقبال';
+        var me = u.username === s.user.username ? ' (إنت)' : '';
+        return '<div class="trow"><b>' + (u.name || u.username) + '</b>' + me + '<span>' + u.username + ' · ' + role + '</span></div>';
+      }).join('');
     });
   }
   function renderAccount() {
@@ -354,6 +378,7 @@
     $('accBar').hidden = !s;
     $('accIn').hidden = !!s;
     if (s) $('accWho').textContent = (s.user.name || s.user.username) + ' — ' + s.user.clinic;
+    renderTeam();
   }
   var pendingNote = '';
   function accErr(txt) { $('accErr').textContent = txt || ''; }
@@ -393,6 +418,26 @@
         $('accDlg').close(); $('arw').value = ''; renderAccount(); pullNow();
       });
     };
+    if ($('teamAddBtn')) {
+      $('teamAddBtn').onclick = function () {
+        $('teamErr').textContent = 'بنضيف…';
+        C.addUser($('tu').value.trim(), $('tn').value.trim(), $('tp').value, 'staff').then(function (j) {
+          if (!j.ok) { $('teamErr').textContent = accMsg(j); return; }
+          $('teamErr').textContent = 'اتضاف. ابعته اسم المستخدم وكلمة السر المؤقتة.';
+          $('tu').value = ''; $('tn').value = ''; $('tp').value = '';
+          renderTeam();
+        });
+      };
+      $('pwBtn').onclick = function () {
+        $('teamErr').textContent = 'بنغيّر…';
+        C.password($('po').value, $('pn').value).then(function (j) {
+          if (!j.ok) { $('teamErr').textContent = accMsg(j); return; }
+          $('po').value = ''; $('pn').value = '';
+          $('teamErr').textContent = 'اتغيرت. سجّل دخول تاني بنفس اسم المستخدم.';
+          C.logout().then(function () { renderAccount(); setNote(''); });
+        });
+      };
+    }
     if (C.session()) pullNow();
   }
 

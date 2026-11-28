@@ -53,6 +53,26 @@
   <p id="accErr" class="err" role="status"></p>
 </dialog>
 
+<details id="teamBox" class="setup team" hidden>
+  <summary>الفريق والحساب</summary>
+  <section class="step" aria-labelledby="t1">
+    <h2 id="t1"><span class="n">١</span>مستخدمين العيادة</h2>
+    <p class="hint">اللي داخل بحساب العيادة بيشوف جدول اليوم ويبعت منه. المالك بس هو اللي يضيف مستخدمين.</p>
+    <div id="teamList" class="teamlist"></div>
+    <div id="teamAdd" hidden>
+      <label for="tu">اسم المستخدم</label><input id="tu" dir="ltr" autocomplete="off">
+      <label for="tn">الاسم</label><input id="tn">
+      <label for="tp">كلمة سر مؤقتة (12 حرف على الأقل)</label><input id="tp" type="password" dir="ltr" autocomplete="new-password">
+      <div class="actions"><button class="btn" id="teamAddBtn" type="button">ضيف مستخدم</button></div>
+    </div>
+    <h2 id="t2"><span class="n">٢</span>غيّر كلمة السر</h2>
+    <label for="po">كلمة السر الحالية</label><input id="po" type="password" dir="ltr" autocomplete="current-password">
+    <label for="pn">كلمة السر الجديدة (12 حرف على الأقل)</label><input id="pn" type="password" dir="ltr" autocomplete="new-password">
+    <div class="actions"><button class="btn ghost" id="pwBtn" type="button">غيّرها</button></div>
+    <p id="teamErr" class="err" role="status"></p>
+  </section>
+</details>
+
 <main class="wrap" id="main">
   <section id="licBox" class="lic" aria-label="الاشتراك" hidden></section>
   <div id="sampleBanner" class="banner" hidden>دي بيانات تجريبية بأسماء وأرقام وهمية. امسحها والصق جدولك علشان تجرّب بجد.</div>
