@@ -222,7 +222,7 @@
         (v.state === 'none' ? '<div class="licf"><div class="grid2"><div><label for="licClinic">اسم العيادة</label><input id="licClinic" autocomplete="off"></div><div><label for="licPhone">موبايل العيادة</label><input id="licPhone" inputmode="tel" autocomplete="off" placeholder="01XXXXXXXXX"></div></div><button class="btn" id="licTrial" type="button">ابدأ ٧ أيام مجانًا</button></div>' : '') +
         '<div class="licf"><label for="licCode">عندي كود</label><div class="inl"><input id="licCode" autocomplete="off" placeholder="MD-XXXX-XXXX" dir="ltr"><button class="btn ghost" id="licAct" type="button">فعّل</button></div></div></div>' +
         '<div id="licMsg" class="info" role="status" aria-live="polite"></div>' +
-        '<p class="hint">بنسجّل اسم العيادة وموبايلها وكود الاشتراك بس. بيانات المرضى مبتسيبش جهازك. ' + supportLink('محتاج مساعدة؟', 'عايز أفعّل ميعاد' ) + '</p>';
+        '<p class="hint">بنسجّل اسم العيادة وموبايلها وكود الاشتراك. وبيانات المرضى بتتحفظ في حساب العيادة على السيرفر. ' + supportLink('محتاج مساعدة؟', 'عايز أفعّل ميعاد' ) + '</p>';
       box.className = 'lic lock';
     }
     box.innerHTML = h; box.hidden = false;
