@@ -526,6 +526,16 @@ async function handleClinic(req, env, p, user, t) {
 
   if (p === '/clinic/me' && m === 'GET') return json({ ok: true, user }, 200, req, env);
 
+  // The clinic's own licence, so a logged-in clinic does not have to type the code on every device.
+  if (p === '/clinic/licence' && m === 'GET') {
+    const row = await db.prepare('SELECT code FROM clinics WHERE id = ?').bind(user.clinic_id).first();
+    if (!row || !row.code) return json({ error: 'no_code' }, 404, req, env);
+    const lic = await findByCode(db, row.code);
+    if (!lic) return json({ error: 'no_code' }, 404, req, env);
+    const st = await statusFor(db, lic, t);
+    return json(Object.assign({ ok: true, code: lic.code }, st), 200, req, env);
+  }
+
   if (p === '/clinic/logout' && m === 'POST') {
     const tok = bearer(req);
     if (tok) await db.prepare('DELETE FROM clinic_sessions WHERE token_hash = ?').bind(await sha256Hex(tok)).run();
@@ -647,7 +657,7 @@ export default {
       const t = now();
       const m = req.method;
 
-      if (m === 'GET' && p === '/health') return json({ ok: true, t, v: 4 }, 200, req, env);
+      if (m === 'GET' && p === '/health') return json({ ok: true, t, v: 5 }, 200, req, env);
       if (m === 'GET' && p === '/pubkey') return json({ jwk: (await getKeys(env.DB)).pub }, 200, req, env);
 
       if (p === '/admin/state' && m === 'GET') {
